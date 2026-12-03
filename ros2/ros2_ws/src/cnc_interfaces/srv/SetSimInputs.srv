@@ -1,0 +1,8 @@
+# SIMULATION ONLY: world sensor values -> LinuxCNC digital inputs (HAL signals).
+# Stands in for physical sensor wiring. Never changes controller state directly.
+string[] names
+bool[] values
+---
+bool success
+string code
+string message

@@ -1,0 +1,171 @@
+# CNC demo RViz2 view. Structure follows rviz_common/default.rviz (J-029). No goal-pose tool:
+# goals must come from the orchestrator, not be sent to Nav2 behind its back.
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    Splitter Ratio: 0.5
+  Tree Height: 500
+- Class: rviz_common/Views
+  Expanded:
+  - /Current View1
+  Name: Views
+  Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Alpha: 0.4
+    Cell Size: 1
+    Color: 160; 160; 164
+    Line Style:
+      Line Width: 0.03
+      Value: Lines
+    Normal Cell Count: 0
+    Offset:
+      X: 3
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 12
+    Reference Frame: <Fixed Frame>
+  - Class: rviz_default_plugins/Map
+    Name: Map (Nav2 static map)
+    Enabled: true
+    Value: true
+    Alpha: 0.6
+    Color Scheme: map
+    Draw Behind: true
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map
+    Use Timestamp: false
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map_updates
+  - Class: rviz_default_plugins/Map
+    Name: Global costmap
+    Enabled: true
+    Value: true
+    Alpha: 0.3
+    Color Scheme: costmap
+    Draw Behind: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /global_costmap/costmap
+    Use Timestamp: false
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /global_costmap/costmap_updates
+  - Class: rviz_default_plugins/Path
+    Name: Planned path (Nav2)
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Buffer Length: 1
+    Color: 25; 255; 0
+    Line Style: Billboards
+    Line Width: 0.04
+    Pose Style: None
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /plan
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Cell (static)
+    Enabled: true
+    Value: true
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /cell/static_markers
+  - Class: rviz_default_plugins/MarkerArray
+    Name: 'Cell (live: CNC axes, door, AMR, parts, status)'
+    Enabled: true
+    Value: true
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /cell/markers
+  - Class: rviz_default_plugins/InteractiveMarkers
+    Name: CELL CONTROL (right-click the green box)
+    Enabled: true
+    Value: true
+    Interactive Markers Namespace: /cell_control
+    Show Axes: false
+    Show Descriptions: true
+    Show Visual Aids: false
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: false
+    Value: false
+    Show Names: true
+    Show Arrows: true
+    Show Axes: true
+    Marker Scale: 0.5
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+    Hide Inactive Objects: true
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 10.5
+      Focal Point:
+        X: 3.0
+        Y: 0.2
+        Z: 0.5
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.85
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 4.6
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Views:
+    collapsed: true
+  Height: 860
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Width: 1400
+  X: 80
+  Y: 60

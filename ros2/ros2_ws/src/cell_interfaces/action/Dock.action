@@ -1,0 +1,10 @@
+# Straight-line approach from staging to the dock pose, then verify the final pose.
+string station
+---
+bool success
+string code             # OK | NOT_AT_STAGING | TIMEOUT | POSE_OUT_OF_TOLERANCE | CANCELED | UNKNOWN_STATION
+string message
+float64 position_error_m
+float64 yaw_error_rad
+---
+float64 distance_remaining_m

@@ -1,0 +1,15 @@
+(Probe the stock top surface straight down with G38.2 at the current XY.)
+(Args: #1 clearance Z, #2 deepest allowed Z = probing limit, #3 probe feed mm/min.)
+(No contact before #2 => LinuxCNC raises "G38.2 move finished without making contact")
+(and the program stops in error. #5070 is NOT used to detect failure: it stays)
+(stale after a failed G38.2, see DEV_JOURNAL J-005.)
+o<probe_top> sub
+  G0 Z#1
+  G38.2 Z#2 F#3
+  #<_cnc_probe_z> = #5063
+  o<io_map> call
+  M68 E#<_ao_probe_z> Q#5063
+  (DEBUG, CNC_PROBE_Z=#5063)
+  G0 Z#1
+o<probe_top> endsub
+M2

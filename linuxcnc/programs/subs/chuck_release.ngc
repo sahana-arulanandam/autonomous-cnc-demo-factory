@@ -1,0 +1,12 @@
+(Release workpiece and wait for the released sensor.)
+o<chuck_release> sub
+  o<io_map> call
+  M65 P#<_io_chuck_clamp_req>
+  M66 P#<_io_chuck_released> L3 Q#<_t_chuck>
+  o100 if [#5399 LT 0]
+    M68 E#<_ao_fault_code> Q#<_fc_chuck_release_timeout>
+    M66 P0 L0
+    (abort, CNC_FAULT chuck_release_timeout)
+  o100 endif
+o<chuck_release> endsub
+M2

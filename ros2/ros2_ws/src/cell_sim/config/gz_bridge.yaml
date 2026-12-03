@@ -1,0 +1,14 @@
+# ros_gz_bridge: one process for all ROS <-> Gazebo traffic.
+- {ros_topic_name: /clock, gz_topic_name: /world/cell/clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+- {ros_topic_name: /cmd_vel, gz_topic_name: /model/amr/cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}
+- {ros_topic_name: /odom, gz_topic_name: /model/amr/odometry, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {ros_topic_name: /tf, gz_topic_name: /model/amr/tf, ros_type_name: tf2_msgs/msg/TFMessage, gz_type_name: gz.msgs.Pose_V, direction: GZ_TO_ROS}
+- {ros_topic_name: /cell/cnc/joint_states_raw, gz_topic_name: /cell/gz/cnc_joint_states, ros_type_name: sensor_msgs/msg/JointState, gz_type_name: gz.msgs.Model, direction: GZ_TO_ROS}
+- {ros_topic_name: /cell/amr/joint_states_raw, gz_topic_name: /cell/gz/amr_joint_states, ros_type_name: sensor_msgs/msg/JointState, gz_type_name: gz.msgs.Model, direction: GZ_TO_ROS}
+- {ros_topic_name: /cell/cnc/x_cmd, gz_topic_name: /cell/gz/cnc_x_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {ros_topic_name: /cell/cnc/y_cmd, gz_topic_name: /cell/gz/cnc_y_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {ros_topic_name: /cell/cnc/z_cmd, gz_topic_name: /cell/gz/cnc_z_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {ros_topic_name: /cell/cnc/door_cmd, gz_topic_name: /cell/gz/door_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {ros_topic_name: /cell/cnc/chuck_cmd, gz_topic_name: /cell/gz/chuck_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {ros_topic_name: /cell/amr/loader_cmd, gz_topic_name: /cell/gz/loader_cmd, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: ROS_TO_GZ}
+- {service_name: /world/cell/set_pose, ros_type_name: ros_gz_interfaces/srv/SetEntityPose, gz_req_type_name: gz.msgs.Pose, gz_rep_type_name: gz.msgs.Boolean}

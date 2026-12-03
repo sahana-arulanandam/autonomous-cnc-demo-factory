@@ -1,0 +1,12 @@
+factory_orchestrator:
+  ros__parameters:
+    job_manager_url: http://127.0.0.1:8000
+    log_dir: /root/cnc_demo/logs/jobs
+    nav_max_attempts: 3          # navigation failure: bounded retries, then the job stops
+    nav_retry_delay_s: 2.0
+    nav_timeout_s: 60.0          # per attempt
+    door_max_attempts: 3         # door jam: bounded retries of the cell handshake program
+    machining_timeout_s: 300.0
+    cell_program_timeout_s: 60.0
+    action_timeout_margin_s: 30.0
+    poll_period_s: 1.0

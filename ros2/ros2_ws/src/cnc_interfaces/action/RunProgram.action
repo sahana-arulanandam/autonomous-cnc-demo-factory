@@ -1,0 +1,21 @@
+# Run a G-code program on LinuxCNC (gateway /program/run). Cancel = controller abort.
+string program                # relative to programs/ on the controller, e.g. demo_rect_40x30.ngc
+float64 timeout_s             # active-run timeout enforced by the gateway; 0 = gateway default
+---
+bool success                  # true only if state == COMPLETED (completion marker seen)
+string run_id
+string state                  # COMPLETED | FAILED | ABORTED | TIMEOUT | ESTOPPED | DISCONNECTED | REJECTED | BRIDGE_ERROR
+string fault_code
+string reason
+string[] errors
+float64 duration_s
+float64[3] final_position_machine_m
+string[] messages             # operator messages (best effort: a GUI like AXIS may consume them, J-027)
+string completion_source      # status_output | message (how COMPLETED was established)
+bool probe_z_valid            # o<probe_top> wrote its result to the probe_z status output
+float64 probe_z_work_m        # probe contact Z in the active work frame
+---
+string run_id
+string state
+int32 current_line
+float64 elapsed_s

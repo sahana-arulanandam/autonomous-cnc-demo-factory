@@ -1,0 +1,23 @@
+inspection_station:
+  ros__parameters:
+    gauge_cycle_s: 3.0                 # simulated measuring time
+    noise_mm: 0.003                    # 1-sigma gauge repeatability (seeded)
+    seed: 11
+    report_dir: /root/cnc_demo/reports/inspection
+    # part DEMO-BOSS-40x30 nominal features and tolerances (mm)
+    features: [width_x_mm, length_y_mm, depth_mm, center_offset_x_mm, center_offset_y_mm]
+    nominal: [40.0, 30.0, 2.0, 0.0, 0.0]
+    tolerance: [0.05, 0.05, 0.05, 0.20, 0.20]
+feedback_controller:
+  ros__parameters:
+    tool: 1                            # correction acts ONLY on T1 cutter radius (G10 L1 R)
+    nominal_radius_mm: 3.0             # tool-table radius of a new T1 (cumulative correction is measured from here)
+    deadband_mm: 0.02                  # |delta| below this: no correction
+    max_step_mm: 0.03                  # max |delta R| per part
+    max_cumulative_mm: 0.15            # max |R - nominal|; beyond => escalate (tool needs replacing)
+    large_deviation_mm: 0.25           # any radius-type deviation above this => SAFE_STOP, no correction
+    consistency_mm: 0.03               # width and length deviations must agree to be blamed on the radius
+    max_consecutive_rejects: 2         # => escalate (SAFE_STOP)
+    max_consecutive_invalid: 2         # invalid inspections in a row => escalate
+    state_file: /root/cnc_demo/run/feedback_state.json
+    log_file: /root/cnc_demo/logs/corrections.jsonl

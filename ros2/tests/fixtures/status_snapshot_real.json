@@ -1,0 +1,111 @@
+{
+ "connected": true,
+ "ts": 1796129400.1762002,
+ "processes": {
+  "linuxcncsvr": 93796,
+  "io": 93800,
+  "milltask": 93825
+ },
+ "machine": {
+  "task_state": "ON",
+  "estop": false,
+  "enabled": true,
+  "homed": [
+   true,
+   true,
+   true
+  ],
+  "all_homed": true,
+  "task_mode": "MDI",
+  "interp_state": "IDLE",
+  "exec_state": "DONE",
+  "paused": false,
+  "ext_estop_pressed": false
+ },
+ "program": {
+  "file": "/home/cnc/cnc_demo/programs/demo_rect_40x30.ngc",
+  "current_line": 26,
+  "motion_line": 0,
+  "run_id": "9d29cad61318",
+  "run_state": "COMPLETED"
+ },
+ "position": {
+  "machine_mm": [
+   -35.0,
+   -30.0,
+   -0.0
+  ],
+  "joints_mm": [
+   -35.0,
+   -30.0,
+   -0.0
+  ],
+  "work_mm": [
+   -15.0,
+   -15.0,
+   160.0
+  ],
+  "current_velocity_mm_s": 0.0,
+  "units": "mm"
+ },
+ "offsets": {
+  "g5x_index": 1,
+  "g5x_name": "G54",
+  "g5x_mm": [
+   -20.0,
+   -15.0,
+   -160.0
+  ],
+  "g92_mm": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotation_xy_deg": 0.0,
+  "tool_length_offset_mm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "tool": {
+  "in_spindle": 1,
+  "table": [
+   {
+    "tool": 1,
+    "diameter_mm": 6.0,
+    "length_mm": 50.0
+   },
+   {
+    "tool": 99,
+    "diameter_mm": 2.0,
+    "length_mm": 60.0
+   }
+  ]
+ },
+ "io": {
+  "outputs": {
+   "door_open_req": 0,
+   "chuck_clamp_req": 0,
+   "cycle_active": 0
+  },
+  "inputs": {
+   "door_is_open": 0,
+   "door_is_closed": 1,
+   "chuck_clamped": 1,
+   "chuck_released": 0,
+   "part_present": 0
+  }
+ },
+ "probe": {
+  "tripped": false,
+  "probing": false,
+  "input": 0,
+  "probed_position_mm": [
+   0.0,
+   0.0,
+   -109.9999
+  ],
+  "sim_surface_z_machine_mm": null
+ }
+}

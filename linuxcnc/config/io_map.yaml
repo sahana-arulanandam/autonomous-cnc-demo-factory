@@ -1,0 +1,51 @@
+# CNC demo - machine I/O map. SINGLE SOURCE OF TRUTH for pin numbers.
+#
+# Generated from this file at LinuxCNC start (scripts/start_linuxcnc.sh):
+#   run/generated/io.hal     HAL signals  cnc-out-<name> / cnc-in-<name>
+#   run/generated/io_map.ngc o<io_map> sub defining #<_io_<name>> and #<_t_<name>> globals
+# The gateway serves this map at GET /io/map so ROS never duplicates it.
+#
+# outputs: LinuxCNC -> world   motion.digital-out-NN, driven by M64 (on) / M65 (off)
+# inputs : world -> LinuxCNC   motion.digital-in-NN, waited on by M66 P<pin> L3 Q<timeout>
+num_dio: 8
+
+outputs:
+  door_open_req:   {pin: 0, desc: "1 = request door open, 0 = request door closed"}
+  chuck_clamp_req: {pin: 1, desc: "1 = request clamp, 0 = request release"}
+  cycle_active:    {pin: 2, desc: "machining cycle in progress (informational)"}
+
+inputs:
+  door_is_open:    {pin: 0, desc: "door fully open sensor"}
+  door_is_closed:  {pin: 1, desc: "door fully closed sensor"}
+  chuck_clamped:   {pin: 2, desc: "chuck clamped sensor"}
+  chuck_released:  {pin: 3, desc: "chuck released sensor"}
+  part_present:    {pin: 4, desc: "workpiece present in fixture"}
+
+# Run-status channel, G-code -> gateway. NOT world I/O. Read from stat.dout / stat.aout, which EVERY
+# client can read without consuming it. The LinuxCNC message (error) channel is a single-consumer queue:
+# with the AXIS GUI open, AXIS can take the completion marker / fault text first (J-027).
+num_aio: 4
+status_outputs:                  # digital, reset by the gateway before every run
+  program_end: {pin: 7, desc: "set by o<cnc_end> after the motion queue drained = normal completion"}
+status_analog:                   # analog (M68 E<pin>), reset by the gateway before every run
+  fault_code: {pin: 0, desc: "set by handshake subs before (abort, ...): code from fault_codes"}
+  probe_z:    {pin: 1, desc: "set by o<probe_top>: probe contact Z in the active work frame (mm)"}
+fault_codes:
+  door_open_timeout: 1
+  door_close_timeout: 2
+  chuck_clamp_timeout: 3
+  chuck_release_timeout: 4
+
+# M66 Q-word timeouts used by the handshake subroutines (seconds)
+timeouts_s:
+  door: 5.0
+  chuck: 3.0
+
+# Values the world-side input signals take when LinuxCNC starts
+# (no world simulator connected yet = door closed, chuck released, no part).
+initial_inputs:
+  door_is_open: 0
+  door_is_closed: 1
+  chuck_clamped: 0
+  chuck_released: 1
+  part_present: 0

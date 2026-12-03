@@ -1,0 +1,35 @@
+# CNC demo - controller gateway configuration
+bind_host: 127.0.0.1
+port: 5200   # NOT 5005: LinuxCNC linuxcncsvr (NML over TCP) listens on 0.0.0.0:5005
+
+ini_file: /home/cnc/cnc_demo/config/cnc_demo.ini
+io_map_file: /home/cnc/cnc_demo/config/io_map.yaml
+programs_dir: /home/cnc/cnc_demo/programs
+log_file: /home/cnc/cnc_demo/run/logs/gateway.jsonl
+
+monitor_hz: 20            # stat poll / error-channel drain rate
+reconnect_period_s: 1.0
+
+timeouts_s:               # defaults; most endpoints accept an explicit timeout_s
+  command_ack: 3.0        # LinuxCNC acknowledges a command (wait_complete)
+  mdi: 30.0
+  program_load: 5.0
+  program_default: 600.0  # max program run time unless the request says otherwise
+  validate: 20.0
+  home: 20.0
+  io_confirm: 1.0
+  halcmd: 3.0
+
+# Completed-normally marker: job programs must end with  o<cnc_end> call  before M2.
+end_marker: CNC_PROGRAM_END
+fault_prefix: CNC_FAULT
+
+probe_tool: 99
+
+# Gateway-level sanity limits (machine/work coordinates, mm). Semantic correction
+# bounds are enforced upstream (ROS offset/feedback nodes); these are a last guard.
+limits:
+  work_offset_abs_mm: 200.0
+  tool_radius_mm: [0.1, 10.0]
+  tool_length_mm: [0.0, 150.0]
+  mdi_max_len: 200

@@ -1,0 +1,6 @@
+# SIMULATION ONLY (part_world): ground truth of the part at a location (pose error, machined geometry).
+string location
+---
+bool present
+string part_id
+string truth_json

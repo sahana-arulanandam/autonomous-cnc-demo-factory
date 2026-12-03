@@ -1,0 +1,13 @@
+(Normal-completion marker. Every gateway-run program calls this right before M2.)
+(M66 L0 is a queue buster: the interpreter stops read-ahead until all queued motion)
+(has finished, so the marker is emitted only after the last move really completed.)
+(An abort or e-stop earlier in the program therefore never produces the marker.)
+(The marker is a DIGITAL OUTPUT, io_map status_outputs.program_end, because the message channel)
+(is single-consumer and a GUI such as AXIS may read the message first, J-027.)
+o<cnc_end> sub
+  o<io_map> call
+  M66 P0 L0
+  M64 P#<_io_program_end>
+  (DEBUG, CNC_PROGRAM_END)
+o<cnc_end> endsub
+M2

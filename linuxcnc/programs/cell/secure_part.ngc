@@ -1,0 +1,7 @@
+(Cell step LOADING-2: part is in the fixture: clamp it, wait for clamped sensor, close door.)
+G21 G90
+o<io_map> call
+o<chuck_clamp> call
+o<door_close> call
+o<cnc_end> call
+M2

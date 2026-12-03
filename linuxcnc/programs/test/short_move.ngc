@@ -1,0 +1,5 @@
+(Test: ~3 s of motion then the completion marker. Used to check marker timing.)
+G21 G90
+G53 G1 X30 F600
+o<cnc_end> call
+M2

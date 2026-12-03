@@ -1,0 +1,2 @@
+T1 P1 D6.000000 Z50.000000 ;6 mm flat end mill
+T99 P99 D2.000000 Z60.000000 ;touch probe (stylus treated as a point)

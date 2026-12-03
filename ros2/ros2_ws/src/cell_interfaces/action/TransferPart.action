@@ -1,0 +1,11 @@
+# AMR loader (kinematic slide) moves one part between two locations, with interlocks.
+# Locations: rack | amr | fixture | inspection | output_accept | output_reject
+string from_location
+string to_location
+---
+bool success
+string code             # OK | NOT_DOCKED | INTERLOCK | NO_PART | DESTINATION_OCCUPIED | LOADER_TIMEOUT | INVALID
+string message
+string part_id
+---
+string phase            # EXTENDING | TRANSFERRING | RETRACTING

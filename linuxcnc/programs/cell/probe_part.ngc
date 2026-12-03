@@ -1,0 +1,12 @@
+(Cell step PROBING: touch-probe the stock top at its nominal centre with T99, G38.2 through LinuxCNC.)
+(Result: DEBUG message CNC_PROBE_Z=<work Z of contact> from o<probe_top>. No contact before Z-10 = error.)
+G21 G90 G54 G40
+T99 M6
+G43 H99
+G0 Z15
+G0 X25 Y20
+o<probe_top> call [10] [-10] [100]
+G49
+G53 G0 Z0
+o<cnc_end> call
+M2

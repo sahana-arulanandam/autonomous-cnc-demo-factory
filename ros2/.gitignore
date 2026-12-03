@@ -1,0 +1,13 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+run/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+job_manager/.venv/
+job_manager/data/
+reports/
+tests/e2e/results/
+bags/

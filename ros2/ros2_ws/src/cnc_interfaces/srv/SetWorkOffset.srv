@@ -1,0 +1,9 @@
+# G10 L2 P1 (G54) via the gateway; success only after stat.g5x_offset read-back. SI units.
+float64 x_m
+float64 y_m
+float64 z_m
+---
+bool success
+string code
+string message
+float64[3] applied_m          # offset read back from the controller

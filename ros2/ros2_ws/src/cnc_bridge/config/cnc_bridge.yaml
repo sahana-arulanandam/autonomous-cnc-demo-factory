@@ -1,0 +1,17 @@
+cnc_bridge:
+  ros__parameters:
+    gateway_url: http://127.0.0.1:5200
+    status_rate_hz: 20.0        # /status poll -> status, joint_states, io_state
+    poll_timeout_s: 0.5         # HTTP timeout of one status poll
+    command_timeout_s: 10.0     # HTTP timeout for services (gateway confirms within its own timeouts)
+    enable_timeout_s: 30.0      # estop reset + on + home all
+    validate_timeout_s: 30.0    # upload + rs274 validation
+    program_refresh_s: 0.5      # program_state republish period when idle
+    feedback_rate_hz: 5.0       # RunProgram feedback / run polling
+    run_lost_timeout_s: 5.0     # gateway unreachable this long during a run -> BRIDGE_ERROR
+    stale_after_s: 1.0          # diagnostics: no answer this long -> ERROR
+    unreachable_after_failures: 3  # consecutive failed polls before status says unreachable
+    joint_names: [cnc_x_joint, cnc_y_joint, cnc_z_joint]
+    frame_id: cnc_base
+    diagnostic_updater:
+      period: 1.0

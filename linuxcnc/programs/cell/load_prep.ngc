@@ -1,0 +1,11 @@
+(Cell step LOADING-1: spindle up, door closed -> open, chuck released. Run by the orchestrator.)
+(door_close first so every attempt produces a fresh open request edge, which makes a retry)
+(after a door jam a genuine new attempt.)
+G21 G90 G40 G49
+o<io_map> call
+G53 G0 Z0
+o<door_close> call
+o<door_open> call
+o<chuck_release> call
+o<cnc_end> call
+M2

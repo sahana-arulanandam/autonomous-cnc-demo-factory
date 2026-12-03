@@ -1,0 +1,15 @@
+camera_model:
+  ros__parameters:
+    rate_hz: 2.0
+    noise_xy_mm: 0.05          # 1-sigma, seeded -> deterministic
+    noise_yaw_deg: 0.05
+    bias_xy_mm: [0.0, 0.0]     # systematic calibration error (configurable)
+    seed: 7
+    nominal_confidence: 0.95
+offset_node:
+  ros__parameters:
+    max_age_s: 2.0             # camera estimate must be this fresh
+    min_confidence: 0.8
+    max_xy_correction_mm: 3.0  # vs nominal G54: larger => part mis-seated, refuse
+    max_yaw_deg: 0.5           # G54 rotation is not used (validator supports zero rotation only)
+    max_z_correction_mm: 1.0   # probe result vs current G54 Z

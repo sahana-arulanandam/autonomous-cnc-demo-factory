@@ -1,0 +1,10 @@
+# Offset node: validate a measurement-derived G54 correction and apply it through the CNC bridge.
+string source           # camera (X/Y from the latest workpiece pose estimate) | probe (Z from probed_z_work_m)
+float64 probed_z_work_m # probe contact Z in the current work frame (source=probe)
+---
+bool success
+string code             # OK | NO_MEASUREMENT | STALE | INVALID_MEASUREMENT | OUT_OF_BOUNDS | CNC_REJECTED
+string message
+float64[3] correction_m
+float64[3] g54_before_m
+float64[3] g54_after_m

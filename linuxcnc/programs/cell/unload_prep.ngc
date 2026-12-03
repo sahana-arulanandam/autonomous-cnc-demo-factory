@@ -1,0 +1,9 @@
+(Cell step COLLECTING-1: spindle up, door open, chuck released for the loader.)
+G21 G90 G40 G49
+o<io_map> call
+M65 P#<_io_cycle_active>
+G53 G0 Z0
+o<door_open> call
+o<chuck_release> call
+o<cnc_end> call
+M2

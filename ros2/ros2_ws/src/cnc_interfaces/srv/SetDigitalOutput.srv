@@ -1,0 +1,7 @@
+# M64/M65 via the gateway; success only after stat.dout read-back.
+string name
+bool value
+---
+bool success
+string code                   # gateway error code, or unreachable/timeout
+string message

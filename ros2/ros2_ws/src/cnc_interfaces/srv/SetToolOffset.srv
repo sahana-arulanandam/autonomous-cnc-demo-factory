@@ -1,0 +1,12 @@
+# G10 L1 via the gateway; success only after tool-table read-back. SI units.
+int32 tool
+bool set_radius
+float64 radius_m
+bool set_length
+float64 length_m
+---
+bool success
+string code
+string message
+float64 radius_m              # read back
+float64 length_m              # read back

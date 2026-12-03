@@ -1,0 +1,10 @@
+amr_server:
+  ros__parameters:
+    nav_timeout_s: 90.0          # per NavigateToStation attempt (retries are the orchestrator's)
+    staging_tolerance_m: 0.30    # must be this close to staging before docking
+    dock_timeout_s: 30.0
+    dock_position_tolerance_m: 0.03
+    dock_yaw_tolerance_rad: 0.05
+    dock_speed_m_s: 0.15
+    loader_timeout_s: 8.0
+    loader_reach_m: {rack: 0.6, cnc: 0.9, inspection: 0.6, output: 0.6}

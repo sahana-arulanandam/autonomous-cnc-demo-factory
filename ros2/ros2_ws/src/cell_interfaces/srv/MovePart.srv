@@ -1,0 +1,8 @@
+# SIMULATION ONLY (part_world): move the part at from_location to to_location (kinematic transfer).
+string from_location
+string to_location
+---
+bool success
+string code             # OK | NO_PART | DESTINATION_OCCUPIED | INVALID
+string message
+string part_id

@@ -1,0 +1,6 @@
+(Cell step COLLECTING-2: loader clear, close the door.)
+G21 G90
+o<io_map> call
+o<door_close> call
+o<cnc_end> call
+M2

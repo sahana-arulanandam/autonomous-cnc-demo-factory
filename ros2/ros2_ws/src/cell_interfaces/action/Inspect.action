@@ -1,0 +1,12 @@
+# Inspection station measures the part currently at the station (simulated gauge, see docs).
+string job_id
+---
+bool success            # inspection ran
+string code             # OK | NO_PART | MEASUREMENT_INVALID
+string message
+bool valid              # measurement trustworthy
+bool passed             # all features within tolerance (only meaningful if valid)
+string part_id
+string report_json      # full structured report
+---
+string phase

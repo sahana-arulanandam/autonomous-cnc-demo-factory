@@ -1,0 +1,13 @@
+# Upload (if content is non-empty) to programs/jobs/<name>.ngc, then validate with LinuxCNC's
+# rs274 interpreter (gateway /program/validate). program = path used for RunProgram afterwards.
+string name                   # [A-Za-z0-9_-]{1,64}; ignored if content is empty and program is given
+string content
+string program                # existing program path (used when content is empty)
+---
+bool success                  # the validation itself ran
+string code
+string message
+bool valid
+string program
+string[] problems
+string details_json           # full gateway validation result (extents, tools, limits...)

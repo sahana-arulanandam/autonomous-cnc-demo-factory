@@ -1,0 +1,28 @@
+(CNC demo demo part DEMO-RECT-40x30: outside profile 40 x 30 mm, 2 mm deep, T1 6 mm end mill)
+(Work zero G54 = stock lower-left corner, top surface. Cutter radius comp G41 uses tool table D.)
+G21 G90 G17 G40 G49 G80 G94
+G54
+o<io_map> call
+o<chuck_clamp> call
+o<door_close> call
+M64 P#<_io_cycle_active>
+T1 M6
+G43 H1
+S8000 M3
+G0 Z10
+G0 X-15 Y-15
+G0 Z2
+G1 Z-2 F300
+G41 G1 X0 Y-5 F600
+G1 Y30
+G1 X40
+G1 Y0
+G1 X-5
+G40 G1 X-15 Y-15
+G0 Z10
+M5
+M65 P#<_io_cycle_active>
+G49
+G53 G0 Z0
+o<cnc_end> call
+M2

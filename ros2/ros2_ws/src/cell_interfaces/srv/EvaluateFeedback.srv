@@ -1,0 +1,11 @@
+# Feedback controller: decide part disposition and (bounded) tool-radius correction from a report.
+string job_id
+string report_json
+---
+string decision         # ACCEPT | REJECT | SAFE_STOP
+bool part_accepted
+bool correction_applied
+float64 radius_correction_m
+float64 new_radius_m
+bool escalate           # repeated deviations / large deviation: operator must intervene
+string reason

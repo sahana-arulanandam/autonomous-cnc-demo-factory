@@ -1,0 +1,7 @@
+(Test: slow machine-coordinate moves for abort / pause / timeout tests. 240 mm at F600 = ~24 s)
+G21 G90
+G53 G1 X60 F600
+G53 G1 X-60
+G53 G1 X0
+o<cnc_end> call
+M2

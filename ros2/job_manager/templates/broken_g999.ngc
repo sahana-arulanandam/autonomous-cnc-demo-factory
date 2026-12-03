@@ -1,0 +1,5 @@
+(Deliberately invalid job program: LinuxCNC's interpreter must reject it at VALIDATING.)
+G21 G90 G54
+G999 X5
+o<cnc_end> call
+M2

@@ -1,0 +1,53 @@
+# CNC demo - core simulation HAL (no hardware).
+# I/O signals are generated separately from io_map.yaml (run/generated/io.hal).
+
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_dio=8 num_aio=4
+
+# Simulated touch probe: contact when the probe tip reaches the stock surface.
+#   in0 = joint Z feedback (spindle-nose, machine coords)
+#   in1 = surface Z + probe tool length (set by the gateway from the TRUE simulated stock pose)
+#   out = in1 > in0  ->  motion.probe-input
+# Evaluated every servo period, inside the controller. See DECISIONS.md D-006.
+loadrt comp names=cnc_probe
+# A probe only exists while the probe tool is in the spindle (J-023): contact = comparator AND
+# (iocontrol tool-number inside [CNC_DEMO]PROBE_TOOL_MIN..MAX). Otherwise a cutter below the stock top
+# would trip motion.probe-input and LinuxCNC stops with "Probe tripped during non-probe move".
+loadrt conv_s32_float names=cnc_toolnum_f
+loadrt wcomp names=cnc_probe_mounted
+# External e-stop chain: LinuxCNC enable = iocontrol request AND external e-stop OK
+loadrt and2 names=cnc_estop_and,cnc_probe_and
+
+addf motion-command-handler servo-thread
+addf motion-controller servo-thread
+addf cnc_probe servo-thread
+addf cnc_toolnum_f servo-thread
+addf cnc_probe_mounted servo-thread
+addf cnc_probe_and servo-thread
+addf cnc_estop_and servo-thread
+
+# Motor loop-back: commanded position is the feedback (perfect, kinematic axes)
+net cnc-x-pos joint.0.motor-pos-cmd => joint.0.motor-pos-fb
+net cnc-y-pos joint.1.motor-pos-cmd => joint.1.motor-pos-fb
+net cnc-z-pos joint.2.motor-pos-cmd => joint.2.motor-pos-fb
+
+# Probe: no surface known at start -> far below travel, probe never trips
+net cnc-probe-joint-z joint.2.pos-fb => cnc_probe.in0
+setp cnc_probe.in1 -10000.0
+net cnc-probe-surface cnc_probe.out => cnc_probe_and.in0
+net cnc-tool-number iocontrol.0.tool-number => cnc_toolnum_f.in
+net cnc-tool-number-f cnc_toolnum_f.out => cnc_probe_mounted.in
+setp cnc_probe_mounted.min [CNC_DEMO]PROBE_TOOL_MIN
+setp cnc_probe_mounted.max [CNC_DEMO]PROBE_TOOL_MAX
+net cnc-probe-mounted cnc_probe_mounted.out => cnc_probe_and.in1
+net cnc-probe-contact cnc_probe_and.out => motion.probe-input
+
+# E-stop chain (cnc-estop-ok has no writer; the gateway's /sim/estop sets it)
+net cnc-estop-user-enable iocontrol.0.user-enable-out => cnc_estop_and.in0
+net cnc-estop-ok => cnc_estop_and.in1
+sets cnc-estop-ok 1
+net cnc-estop-chain cnc_estop_and.out => iocontrol.0.emc-enable-in
+
+# Tool change loop-back (manual/instant tool change in simulation)
+net cnc-tool-prep-loop iocontrol.0.tool-prepare => iocontrol.0.tool-prepared
+net cnc-tool-change-loop iocontrol.0.tool-change => iocontrol.0.tool-changed

@@ -1,0 +1,11 @@
+(Test: probe stock top at the part centre with the touch probe T99)
+G21 G90 G54
+T99 M6
+G43 H99
+G0 Z15
+G0 X20 Y15
+o<probe_top> call [10] [-10] [100]
+G49
+G53 G0 Z0
+o<cnc_end> call
+M2

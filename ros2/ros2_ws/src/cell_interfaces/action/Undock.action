@@ -1,0 +1,7 @@
+# Reverse from the dock pose back to the station's staging pose.
+---
+bool success
+string code             # OK | NOT_DOCKED | TIMEOUT | CANCELED
+string message
+---
+float64 distance_remaining_m

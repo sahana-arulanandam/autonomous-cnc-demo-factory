@@ -1,0 +1,8 @@
+# SIMULATION ONLY: true stock-top Z (machine coordinates, zero-length-tool reference) for the
+# HAL probe comparator. present=false => no surface (G38.2 will not make contact).
+bool present
+float64 z_machine_m
+---
+bool success
+string code
+string message

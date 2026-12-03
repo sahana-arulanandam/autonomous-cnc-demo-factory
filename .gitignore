@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Personal learning material - never publish
+# ---------------------------------------------------------------------------
+*ZERO_TO_HERO*
+*STUDY_GUIDE*
+*INTERVIEW_PREP*
+*PRIMER_CNC_FOR_ROS*
+*PDF_CONTENT_AUDIT*
+notes/
+private/
+# Markdown at the top level and in docs/ is private unless listed here
+/*.md
+!/README.md
+/docs/*.md
+!/docs/ARCHITECTURE.md
+!/docs/DECISIONS.md
+!/docs/FAULT_HANDLING.md
+!/docs/GATEWAY_API.md
+!/docs/INSTALLATION.md
+!/docs/LIMITATIONS.md
+!/docs/ROS_INTERFACES.md
+!/docs/SIMULATION.md
+!/docs/TESTING.md
+
+# ---------------------------------------------------------------------------
+# Secrets and local environment
+# ---------------------------------------------------------------------------
+.env
+*.env
+!.env.example
+*.pem
+*.key
+.git-credentials
+
+# ---------------------------------------------------------------------------
+# ROS 2 / colcon build output
+# ---------------------------------------------------------------------------
+ros2/ros2_ws/build/
+ros2/ros2_ws/install/
+ros2/ros2_ws/log/
+
+# ---------------------------------------------------------------------------
+# Runtime output (both containers)
+# ---------------------------------------------------------------------------
+linuxcnc/run/
+linuxcnc/programs/jobs/
+ros2/run/
+ros2/logs/
+ros2/reports/
+ros2/bags/
+ros2/job_manager/.venv/
+ros2/job_manager/data/
+ros2/tests/e2e/results/
+*.mcap
+*.db3
+
+# ---------------------------------------------------------------------------
+# Python / editors / OS
+# ---------------------------------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,11 @@
+# Nav2 NavigateToPose to the station's staging pose (from cell_layout.yaml).
+string station          # rack | cnc | inspection | output | home
+float64 timeout_s       # 0 = configured default
+---
+bool success
+string code             # OK | NAV_FAILED | TIMEOUT | CANCELED | UNKNOWN_STATION | STILL_DOCKED | NAV2_UNAVAILABLE
+string message
+float64 duration_s
+---
+float64 distance_remaining_m
+float64 elapsed_s

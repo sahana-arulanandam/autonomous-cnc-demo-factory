@@ -1,0 +1,6 @@
+(Test: door open/close handshake through M64/M65/M66)
+o<door_open> call
+G4 P0.5
+o<door_close> call
+o<cnc_end> call
+M2
