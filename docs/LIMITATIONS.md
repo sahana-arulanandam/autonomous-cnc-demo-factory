@@ -31,7 +31,7 @@ AMR motion (differential drive, contact, inertia, 10 ms steps), door, chuck jaw 
 - Authentication or TLS on the gateway and job manager (both bind to localhost); a database for jobs.
 
 ## Known issues
-- With the AXIS GUI open, AXIS and the gateway compete for LinuxCNC's single-consumer message channel and task mode. Run outcomes are protected (status outputs, mode retries), but error texts may be missing from run records.
+- With the AXIS GUI open, AXIS and the gateway compete for LinuxCNC's single-consumer message channel and task mode (AXIS switches to MANUAL when it sees a program go idle). Run outcomes are protected (status outputs; bounded mode retries for MDI and program start, logged as `mode_contention`), but error texts may be missing from run records.
 - The multi-node Python world process uses about one CPU core (rclpy executor overhead).
 - Door retries are blind (no cause check). Fault injection triggers at configured moments, which suits repeatable tests but is not a reliability study.
 - The 58 % inspection pass rate in the example batch reflects the fault-heavy scenario mix.

@@ -19,6 +19,18 @@ if [ -f "$LOCKFILE" ] && ! ps -eo comm= | grep -qxE "milltask|rtapi_app"; then
     log "removing stale $LOCKFILE (no milltask/rtapi_app process exists)"
     rm -f "$LOCKFILE"
 fi
+if ! ps -eo comm= | grep -qxE "milltask|rtapi_app|linuxcncsvr|io"; then
+    # No LinuxCNC is running, so any LinuxCNC shared memory is left over from one that was killed without its
+    # cleanup (e.g. container restart; with --ipc host the segments outlive the container). Reusing it makes the
+    # new session inherit stale NML serial numbers: every task->IO command then times out after 5 s and no command
+    # ever reports done (J-035). Keys: NML buffers 1001-1005 (linuxcnc.nml), motion 100, HAL "HAL2", RTAPI "HHL4".
+    for key in 0x000003e9 0x000003ea 0x000003eb 0x000003ec 0x000003ed 0x00000064 0x48414c32 0x48484c34; do
+        if ipcs -m | awk '{print $1}' | grep -qx "$key"; then
+            log "removing stale LinuxCNC shared memory key $key (no LinuxCNC process exists)"
+            ipcrm -M "$key" || die "could not remove stale shared memory key $key (owner: $(ipcs -m | awk -v k=$key '$1==k{print $3}'))"
+        fi
+    done
+fi
 if [ -f "$LOCKFILE" ]; then
     die "$LOCKFILE exists but our LinuxCNC is not running. Another LinuxCNC instance (e.g. sim.axis) may be up. Stop it first, or remove the stale lock if nothing is running."
 fi

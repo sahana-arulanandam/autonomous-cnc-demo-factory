@@ -604,26 +604,72 @@ class Controller:
                    "messages": [], "errors": [], "fault_code": None, "reason": None,
                    "abort_requested": False, "end_marker_seen": False, "seen_active": False,
                    "final_position_machine_mm": None, "final_task_state": None,
-                   "completion_source": None, "status_fault_code": 0, "probe_z_work_mm": None}
+                   "completion_source": None, "status_fault_code": 0, "probe_z_work_mm": None,
+                   "_starting": True}
             with self._state_lock:
                 self._run = run
                 self._runs[run["run_id"]] = run
                 while len(self._runs) > 50:
                     self._runs.popitem(last=False)
-            # NOTE: no wait_complete() after AUTO_RUN - it blocks until the whole program
-            # finishes (DEV_JOURNAL J-007). Start is confirmed from interpreter state instead.
+            # Start and confirm it (retries AUTO_RUN if another client took the mode, J-036).
+            try:
+                self._start_run(run)
+            except GatewayError as e:
+                with self._state_lock:
+                    if run["state"] == RUN_ACTIVE:
+                        self._cmd.abort()
+                        self._finish_run(run, "FAILED", f"program start failed: {e}")
+                raise
+            finally:
+                with self._state_lock:
+                    run["_starting"] = False
+                    run["seen_active"] = run["seen_active"] or self._cstat.interp_state != linuxcnc.INTERP_IDLE
+            self.log("program_started", run_id=run["run_id"], program=rel, timeout_s=timeout_s)
+            return self.run_view(run)
+
+    def _start_run(self, run):
+        """AUTO_RUN and confirm the start (command lock held). No wait_complete() after a successful AUTO_RUN:
+        it blocks until the whole program finishes (J-007); the start is confirmed from interpreter state.
+        AXIS switches to MANUAL when it notices the interpreter went idle in AUTO (axis.tcl update_state) and can
+        notice late: between our mode change and AUTO_RUN. LinuxCNC then refuses the run. Retry only when the
+        program provably never started: interpreter idle, mode lost, no completion marker or fault code
+        (J-036, like J-028 for MDI)."""
+        def no_evidence(s):
+            return (not run["end_marker_seen"]
+                    and (self._end_pin is None or int(s.dout[self._end_pin]) == 0)
+                    and (self._fault_ao is None or float(s.aout[self._fault_ao]) < 0.5))
+        for attempt in range(1, self.MODE_ATTEMPTS + 1):
+            if attempt > 1:
+                self._set_mode(linuxcnc.MODE_AUTO)
             self._cmd.auto(linuxcnc.AUTO_RUN, 0)
             try:
-                self._wait(lambda s: s.interp_state != linuxcnc.INTERP_IDLE or run["state"] != RUN_ACTIVE,
-                           self.t["command_ack"], "program start")
+                s = self._wait(lambda s: s.interp_state != linuxcnc.INTERP_IDLE or run["state"] != RUN_ACTIVE
+                               or s.task_mode != linuxcnc.MODE_AUTO, self.t["command_ack"], "program start")
             except GatewayError:
                 with self._state_lock:
                     if run["state"] == RUN_ACTIVE and not run["errors"]:
+                        self._cmd.abort()   # never leave a late-starting program unsupervised
                         self._finish_run(run, "FAILED", "program did not start")
+                return
+            if not (s.interp_state == linuxcnc.INTERP_IDLE and s.task_mode != linuxcnc.MODE_AUTO and no_evidence(s)):
+                return
+            # Mode lost. Our AUTO_RUN may still be queued: let LinuxCNC process (refuse) it and let the drain
+            # thread (10 ms) collect the refusal, so that error is discarded with this attempt and not
+            # attributed to the retried run.
+            self._cmd.wait_complete(self.t["command_ack"])
+            time.sleep(0.05)
+            s = self._poll()
             with self._state_lock:
-                run["seen_active"] = run["seen_active"] or self._cstat.interp_state != linuxcnc.INTERP_IDLE
-            self.log("program_started", run_id=run["run_id"], program=rel, timeout_s=timeout_s)
-            return self.run_view(run)
+                if (run["state"] != RUN_ACTIVE or run["seen_active"] or s.interp_state != linuxcnc.INTERP_IDLE
+                        or not no_evidence(s)):
+                    return          # it started (or ended) after all: never start a second time
+                dropped, run["errors"], run["messages"] = run["errors"], [], []
+            self.log("mode_contention", wanted="AUTO", attempt=attempt, during="program start",
+                     mode_now=TASK_MODE.get(s.task_mode), discarded_errors=dropped)
+        with self._state_lock:
+            if run["state"] == RUN_ACTIVE:
+                self._finish_run(run, "FAILED", f"program did not start: could not hold mode AUTO after "
+                                 f"{self.MODE_ATTEMPTS} attempts (another client keeps switching modes)")
 
     PROBE_SENTINEL = -99999.0
 
@@ -668,7 +714,17 @@ class Controller:
             self._mon_cmd.abort()
             self._finish_run(run, "TIMEOUT", f"run exceeded {run['timeout_s']}s; gateway aborted it", s)
             return
-        if s.interp_state == linuxcnc.INTERP_IDLE and (run["seen_active"] or now - run["_t0"] > 0.5):
+        # While run_program is still starting the run (it may retry AUTO_RUN, J-036), a run that was never seen
+        # active is only over with evidence: completion marker, fault code or abort. Errors alone are no evidence
+        # (a refused AUTO_RUN is retried). The old fixed 0.5 s window misread such starts as "stopped without
+        # reaching the completion marker".
+        if s.interp_state == linuxcnc.INTERP_IDLE and not run["seen_active"] and run["_starting"]:
+            evidence = (run["end_marker_seen"] or run["abort_requested"]
+                        or (self._end_pin is not None and int(s.dout[self._end_pin]) == 1)
+                        or (self._fault_ao is not None and float(s.aout[self._fault_ao]) > 0.5))
+            if not evidence:
+                return
+        if s.interp_state == linuxcnc.INTERP_IDLE:
             # Outcome from the run-status OUTPUTS (readable by every client); messages only add detail,
             # because a GUI may have consumed them from the single-consumer channel (J-027).
             # (No drain here: the monitor holds _state_lock and drained just before calling us.)

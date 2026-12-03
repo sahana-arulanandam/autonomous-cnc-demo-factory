@@ -68,6 +68,8 @@ The gateway is the **only** integration boundary to LinuxCNC. It runs in the Lin
 
 The gateway resets all three before every run (confirmed by read-back). Run records then carry `completion_source` (`status_output` or `message`), `status_fault_code` and `probe_z_work_mm`. Messages are still drained at 100 Hz, as human-readable detail. Mode changes and MDI use bounded retries, because a GUI can switch modes.
 
+**Program start with a second client.** AXIS switches LinuxCNC to MANUAL when it notices the interpreter went idle in AUTO, and it can notice late: after the gateway's mode change, before `AUTO_RUN` executes. LinuxCNC then refuses the run. The gateway retries the start (up to 4 times, `mode_contention` in the log) only when the program provably never started (interpreter idle, mode lost, no completion marker or fault code). While the start is being confirmed, a run that never became active ends only with evidence (completion marker, fault code, abort); a real non-start is reported as FAILED "program did not start" and aborted. LinuxCNC 2.9 refuses `AUTO_RUN` outside AUTO mode without any error message, so the gateway detects it from the mode and interpreter state.
+
 **Why a completion marker?** "Interpreter went idle with no error" is also what an abort looks like. Every gateway-run program ends with `o<cnc_end> call`. That subroutine executes `M66 P0 L0`, a queue buster that waits until all queued motion has finished, and then emits `(DEBUG, CNC_PROGRAM_END)`. Verified: the marker appears when the last move has completed (X = 30.000 at 3.08 s), and never after an abort.
 
 ## `/status` snapshot (abridged)

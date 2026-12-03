@@ -70,6 +70,8 @@ docker compose down
 | Symptom | Cause / fix |
 |---|---|
 | `start_linuxcnc.sh`: lock file exists | another LinuxCNC instance is running in the container; a stale lock without LinuxCNC processes is removed automatically |
+| every controller command times out after a container restart; LinuxCNC log shows `timed out waiting for last command done` | LinuxCNC was killed without cleanup and its shared memory survived (host IPC namespace). `start_linuxcnc.sh` removes stale LinuxCNC shared memory automatically when no LinuxCNC process exists; restart the controller (`stop_controller.sh && start_controller.sh`) |
+| LinuxCNC stopped and `/health` shows `controller_connected: false` | closing the AXIS window shuts LinuxCNC down; the gateway keeps running. Restart with `start_controller.sh --gui` |
 | gateway fails to bind | port 5200 in use on the host |
 | cell in SAFE_STOP right after start | LinuxCNC starts in e-stop: `cellctl start` |
 | `cellctl` shows "no orchestrator" | the ROS launch is not running, or `env.sh` was not sourced (different domain) |
