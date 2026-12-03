@@ -86,7 +86,8 @@ sequenceDiagram
     O->>B: RunProgram job program
     L-->>B: joint feedback → Gazebo axes, material model
     O->>A: collect, navigate to inspection
-    O->>P: Inspect → report; EvaluateFeedback
+    O->>P: Inspect → report
+    O->>P: EvaluateFeedback
     P->>B: SetToolOffset (bounded radius correction)
     O->>A: deliver to accept/reject bay, return home
     O->>JM: COMPLETED + metrics
