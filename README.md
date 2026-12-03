@@ -2,8 +2,6 @@
 
 An autonomous CNC manufacturing cell in simulation, integrating **LinuxCNC**, **ROS 2 Jazzy**, **Nav2** and **Gazebo Harmonic**. A mobile robot fetches stock, loads a CNC mill, the part is localized and probed, machined, inspected, and the cutter-radius compensation is corrected from the measurement. Faults (door jams, blocked routes, e-stop, probe misses, tool wear, bad measurements) can be injected and are detected, recovered or escalated to a human.
 
-> **What is real and what is simulated.** LinuxCNC 2.9.4 performs the actual G-code interpretation and CNC controller execution: validation, motion planning, offsets, cutter compensation, G38.2 probing and the digital I/O handshakes. The machine it drives, the robot, the factory floor, the camera, the probe surface, material removal and the inspection gauge are **simulated or modelled**. Nothing here is connected to physical hardware, and the software e-stop chain is not a safety function. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
-
 ## Contents
 [Why](#why) · [Features](#features) · [Architecture](#architecture) · [Stack](#technology-stack) · [Repository](#repository-structure) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Quick start](#quick-start) · [Running a job](#running-a-job) · [Fault injection](#fault-injection) · [Testing](#testing) · [Reports](#reports-and-metrics) · [Limitations](#known-limitations) · [License](#license)
 
