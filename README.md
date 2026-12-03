@@ -5,7 +5,7 @@ An autonomous CNC manufacturing cell in simulation, integrating **LinuxCNC**, **
 > **What is real and what is simulated.** LinuxCNC 2.9.4 performs the actual G-code interpretation and CNC controller execution: validation, motion planning, offsets, cutter compensation, G38.2 probing and the digital I/O handshakes. The machine it drives, the robot, the factory floor, the camera, the probe surface, material removal and the inspection gauge are **simulated or modelled**. Nothing here is connected to physical hardware, and the software e-stop chain is not a safety function. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Contents
-[Why](#why) · [Features](#features) · [Architecture](#architecture) · [Stack](#technology-stack) · [Repository](#repository-structure) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Quick start](#quick-start) · [Running a job](#running-a-job) · [Fault injection](#fault-injection) · [Testing](#testing) · [Reports](#reports-and-metrics) · [Limitations](#known-limitations) · [Roadmap](#roadmap) · [License](#license)
+[Why](#why) · [Features](#features) · [Architecture](#architecture) · [Stack](#technology-stack) · [Repository](#repository-structure) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Quick start](#quick-start) · [Running a job](#running-a-job) · [Fault injection](#fault-injection) · [Testing](#testing) · [Reports](#reports-and-metrics) · [Limitations](#known-limitations) · [License](#license)
 
 ## Why
 A CNC machine, a mobile robot and a quality check live in different worlds: G-code and a real-time controller on one side, ROS 2 and robot navigation on the other. This project shows how they can be integrated **without faking the CNC**:
@@ -264,16 +264,6 @@ The 58 % pass rate of inspected parts reflects the deliberately faulty scenario 
 - **No authentication** on the gateway or job manager (they bind to localhost).
 
 Full list and what would change for hardware: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
-
-## Roadmap
-Not implemented; possible next steps:
-- Hardware path: Mesa/EtherCAT drives on PREEMPT_RT, a hard-wired safety chain, real door/chuck sensors on the same I/O pins, a calibrated touch probe.
-- Robot: lidar, AMCL/SLAM, collision monitor, Nav2 docking with a detected dock, multiple AMRs and buffer stations.
-- Quality: real metrology through the same report schema, SPC on the correction log, tool-life management.
-- Operations: authentication and TLS, a database for jobs, MES integration, resume-from-line after interruptions.
-
-## Contributing and security
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 [MIT](LICENSE) © 2026 Sahana Arulanandam.
