@@ -2,6 +2,9 @@
 
 An autonomous CNC manufacturing cell in simulation, integrating **LinuxCNC**, **ROS 2 Jazzy**, **Nav2** and **Gazebo Harmonic**. A mobile robot fetches stock, loads a CNC mill, the part is localized and probed, machined, inspected, and the cutter-radius compensation is corrected from the measurement. Faults (door jams, blocked routes, e-stop, probe misses, tool wear, bad measurements) can be injected and are detected, recovered or escalated to a human.
 
+Note: The below video has been sped up 5x. 
+https://github.com/user-attachments/assets/098cfa08-10a9-46ce-953d-a01530a51ade
+
 ## Contents
 [Why](#why) · [Features](#features) · [Architecture](#architecture) · [Stack](#technology-stack) · [Repository](#repository-structure) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Quick start](#quick-start) · [Running a job](#running-a-job) · [Fault injection](#fault-injection) · [Testing](#testing) · [Reports](#reports-and-metrics) · [Limitations](#known-limitations) · [License](#license)
 
