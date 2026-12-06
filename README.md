@@ -18,7 +18,7 @@ A CNC machine, a mobile robot and a quality check live in different worlds: G-co
 - **Gazebo Harmonic** simulates the world: the differential-drive AMR with physics, the machine door, chuck jaw and loader joints, and a kinematic view of the CNC axes driven by LinuxCNC's joint feedback.
 - The **AMR** (Nav2) moves stock between a rack, the CNC, an inspection station and an output bay, docks precisely and transfers parts with a loader.
 
-Tne HTTP gateway is the only code that touches LinuxCNC, and it reports success only after reading the controller's state back.
+The HTTP gateway is the only code that touches LinuxCNC, and it reports success only after reading the controller's state back.
 
 ## Features
 All of the following are implemented and exercised by the test suites listed under [Testing](#testing).
