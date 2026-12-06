@@ -11,14 +11,14 @@ https://github.com/user-attachments/assets/098cfa08-10a9-46ce-953d-a01530a51ade
 [Why](#why) · [Features](#features) · [Architecture](#architecture) · [Stack](#technology-stack) · [Repository](#repository-structure) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Quick start](#quick-start) · [Running a job](#running-a-job) · [Fault injection](#fault-injection) · [Testing](#testing) · [Reports](#reports-and-metrics) · [Limitations](#known-limitations) · [License](#license)
 
 ## Why
-A CNC machine, a mobile robot and a quality check live in different worlds: G-code and a real-time controller on one side, ROS 2 and robot navigation on the other. This project shows how they can be integrated **without faking the CNC**:
+A CNC machine, a mobile robot and a quality check live in different worlds: G-code and a real-time controller on one side, ROS 2 and robot navigation on the other. This project shows how they can be integrated:
 
-- **LinuxCNC** is a mature open-source CNC controller. Using it means the programs, offsets, probing and handshakes behave as they would on a real machine; there is no Python G-code parser and no ROS-side axis trajectory.
+- **LinuxCNC** is an open-source CNC controller. Using it means the programs, offsets, probing and handshakes behave as they would on a real machine; there is no Python G-code parser and no ROS-side axis trajectory.
 - **ROS 2** coordinates the cell: actions for long-running work (run program, navigate, dock, transfer, inspect), services for short requests, latched topics for state, TF for frames, diagnostics for health.
 - **Gazebo Harmonic** simulates the world: the differential-drive AMR with physics, the machine door, chuck jaw and loader joints, and a kinematic view of the CNC axes driven by LinuxCNC's joint feedback.
 - The **AMR** (Nav2) moves stock between a rack, the CNC, an inspection station and an output bay, docks precisely and transfers parts with a loader.
 
-What makes it interesting is the integration boundary: one HTTP gateway is the only code that touches LinuxCNC, and it reports success only after reading the controller's state back.
+Tne HTTP gateway is the only code that touches LinuxCNC, and it reports success only after reading the controller's state back.
 
 ## Features
 All of the following are implemented and exercised by the test suites listed under [Testing](#testing).
